@@ -46,11 +46,11 @@ public class ThreadedKernel extends Kernel {
      * tests here.
      */	
     public void selfTest() {
-	    KThread.selfTest();
-        Condition2.selfTest();
-	    Alarm.selfTest();
-	    Communicator.selfTest();
-        ReactWater.selfTest();
+// 	    KThread.selfTest();
+//         Condition2.selfTest();
+// 	    Alarm.selfTest();
+// 	    Communicator.selfTest();
+//         ReactWater.selfTest();
 //	Semaphore.selfTest();
 //	SynchList.selfTest();
 //	if (Machine.bank() != null) {

@@ -1,0 +1,33 @@
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+--------Task 1: File Syscall and Global File Table Tests -------- 
+
+	 Test 1: Basic Round Triphello
+	Test 1: PASSES
+
+	Test 2: DONE IN ANOTHER C PROGRAM 
+
+	Test 3: Invalid Descriptor
+	Test 3: PASSED 
+
+	Test 4: Bad Arguments
+	Test 4: PASSED 
+
+	Test 5: Descriptor Reuse and Limit)
+	Test 5: PASSED 
+
+	Test 6: Unlink
+	Test 6: PASSED 
+
+	Test 7: DONE IN ANOTHER C PROGRAM 
+
+------Tests 1, 3, 4, 5, 6 PASSES! ------
+Machine halting!
+
+Ticks: total 128640, kernel 119470, user 9170
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 409
+Paging: page faults 0, TLB misses 0
+Network I/O: received 0, sent 0
