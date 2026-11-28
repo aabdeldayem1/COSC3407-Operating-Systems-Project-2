@@ -5,6 +5,7 @@ import nachos.threads.*;
 import nachos.userprog.*;
 
 import java.io.EOFException;
+import java.util.HashMap;
 
 /**
  * Encapsulates the state of a user process that is not contained in its
@@ -27,17 +28,49 @@ public class UserProcess {
 	private static final int MAX_FILENAME_LENGTH = 256;
 
 	protected OpenFile[] fileTable;
+
+	//process management variables
+	private static int nextPid = 1;
+	private static int activeProcessCount = 0;
+	private static Lock processLock = null;
+
+	protected int pid;
 	protected boolean isRoot = false;
-	private static boolean rootCreated = false;
+	protected UThread thread = null;
+	protected UserProcess parent = null;
+	protected HashMap<Integer, UserProcess> children;
+
+	protected int exitStatus = 0;
+	protected boolean normalExit = false;
+
+//	private static boolean rootCreated = false;
+
+
 
 
     public UserProcess() {
 		pageTable = null;
 
-		if(!rootCreated){
-			isRoot = true;
-			rootCreated = true;
+//		if(!rootCreated){
+//			isRoot = true;
+//			rootCreated = true;
+//		}
+
+		if(processLock == null) processLock = new Lock();
+
+		processLock.acquire();
+
+		try {
+			this.pid = nextPid++;
+
+			if(this.pid == 1){
+				this.isRoot = true;
+			}
+		} finally {
+			processLock.release();
 		}
+
+		children = new HashMap<Integer, UserProcess>();
 
 		//initialize file descriptors
 		fileTable = new OpenFile[MAX_FILES];
@@ -80,12 +113,17 @@ public class UserProcess {
      * @return	<tt>true</tt> if the program was successfully executed.
      */
     public boolean execute(String name, String[] args) {
-	if (!load(name, args))
-	    return false;
-	
-	new UThread(this).setName(name).fork();
+		if (!load(name, args))
+			return false;
 
-	return true;
+		processLock.acquire();
+		activeProcessCount++;
+		processLock.release();
+
+		this.thread = new UThread(this);
+		this.thread.setName(name).fork();
+
+		return true;
     }
 
     /**
@@ -447,7 +485,7 @@ public class UserProcess {
     private int handleHalt() {
 
 		if(!isRoot){
-			return 0;
+			return -1;
 		}
 
 		Machine.halt();
@@ -554,6 +592,105 @@ public class UserProcess {
 		return UserKernel.unlinkFile(filename) ? 0 : -1;
 	}
 
+	private int handleExec (int nameVaddr, int argc, int argvVaddr){
+		if(nameVaddr < 0 || argc < 0 || (argc > 0 && argvVaddr <0)) return -1;
+
+		String filename = readVirtualMemoryString(nameVaddr, MAX_FILENAME_LENGTH);
+		if(filename == null || filename.length() ==0) return -1;
+
+		String[] args = new String[argc];
+		byte[] ptrBuff = new byte[4];
+
+		for(int i = 0; i < argc; i++){
+			int ptrVaddr = argvVaddr + (i * 4);
+			if(readVirtualMemory(ptrVaddr, ptrBuff, 0, 4) !=  4){
+				return -1;
+			}
+			int argStrVaddr = Lib.bytesToInt(ptrBuff, 0);
+			if(argStrVaddr < 0) return -1;
+
+			String arg = readVirtualMemoryString(argStrVaddr, MAX_FILENAME_LENGTH);
+			if(arg == null) return -1;
+
+			args[i] = arg;
+		}
+
+		UserProcess child = UserProcess.newUserProcess();
+		child.parent = this;
+
+		if(!child.execute(filename, args)){
+			//close child
+			for(int i = 0; i < child.fileTable.length; i++){
+				if(child.fileTable[i] != null){
+					UserKernel.closeFile(child.fileTable[i]);
+					child.fileTable[i] = null;
+				}
+			}
+			return -1;
+		}
+
+		children.put(child.pid, child);
+		return child.pid;
+	}
+
+	private int handleJoin(int childPid, int statusVaddr){
+		if(childPid <= 0 || statusVaddr < 0) return -1;
+
+		UserProcess child = children.remove(childPid);
+		if(child == null) return -1;
+
+		if(child.thread != null){
+			child.thread.join();
+		}
+
+		if(statusVaddr != 0){
+			byte[] statusByte = Lib.bytesFromInt(child.exitStatus);
+			if(writeVirtualMemory(statusVaddr, statusByte, 0, 4) != 4) return -1;
+		}
+		return child.normalExit ? 1 : 0;
+	}
+
+	private int handleExit(int status){
+		exitProcess(status, true);
+		return 0;
+	}
+
+	private void exitProcess(int status, boolean normal){
+		if(fileTable != null){
+			for(int i = 0; i < fileTable.length; i++){
+				if(fileTable[i] != null){
+					UserKernel.closeFile(fileTable[i]);
+					fileTable[i] = null;
+				}
+			}
+		}
+
+		unloadSections();
+		if(coff != null){
+			coff.close();
+			coff = null;
+		}
+
+		this.exitStatus = status;
+		this.normalExit = normal;
+
+		boolean isLastProc = false;
+
+		processLock.acquire();
+		try {
+			activeProcessCount--;
+			if(activeProcessCount == 0){
+				isLastProc = true;
+			}
+		} finally {
+			processLock.release();
+		}
+
+		if(isLastProc){
+			Kernel.kernel.terminate();
+		} else KThread.finish();
+	}
+
 
     private static final int
         syscallHalt = 0,
@@ -599,6 +736,12 @@ public class UserProcess {
 		switch (syscall) {
 			case syscallHalt:
 	    		return handleHalt();
+			case syscallExit:
+				return handleExit(a0);
+			case syscallExec:
+				return handleExec(a0, a1, a2);
+			case syscallJoin:
+				return handleJoin(a0, a1);
 			case syscallCreate:
 				return handleCreat(a0);
 			case syscallOpen:
@@ -614,10 +757,11 @@ public class UserProcess {
 
 			default:
 	    		Lib.debug(dbgProcess, "Unknown syscall " + syscall);
-	    		Lib.assertNotReached("Unknown system call!");
+	    		//Lib.assertNotReached("Unknown system call!");
+				return -1;
 		}
 
-		return 0;
+		//return 0;
     }
 
     /**
@@ -629,25 +773,25 @@ public class UserProcess {
      * @param	cause	the user exception that occurred.
      */
     public void handleException(int cause) {
-	Processor processor = Machine.processor();
+		Processor processor = Machine.processor();
 
-	switch (cause) {
-	case Processor.exceptionSyscall:
-	    int result = handleSyscall(processor.readRegister(Processor.regV0),
-				       processor.readRegister(Processor.regA0),
-				       processor.readRegister(Processor.regA1),
-				       processor.readRegister(Processor.regA2),
-				       processor.readRegister(Processor.regA3)
-				       );
-	    processor.writeRegister(Processor.regV0, result);
-	    processor.advancePC();
-	    break;				       
-				       
-	default:
-	    Lib.debug(dbgProcess, "Unexpected exception: " +
-		      Processor.exceptionNames[cause]);
-	    Lib.assertNotReached("Unexpected exception");
-	}
+		switch (cause) {
+			case Processor.exceptionSyscall:
+	    		int result = handleSyscall(processor.readRegister(Processor.regV0),
+						 				   processor.readRegister(Processor.regA0),
+										   processor.readRegister(Processor.regA1),
+				      				       processor.readRegister(Processor.regA2),
+					  				       processor.readRegister(Processor.regA3)
+				       				      );
+				processor.writeRegister(Processor.regV0, result);
+				processor.advancePC();
+				break;
+
+			default:
+				Lib.debug(dbgProcess, "Unexpected exception: " + Processor.exceptionNames[cause]);
+				exitProcess(-1, false);
+				break;
+			}
     }
 
     /** The program being run by this process. */
