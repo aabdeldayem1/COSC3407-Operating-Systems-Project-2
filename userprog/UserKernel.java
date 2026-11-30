@@ -219,6 +219,19 @@ public class UserKernel extends ThreadedKernel {
 		}
 	}
 
+	public static int[] allocatePages(int numPages) {
+		memLock.acquire();
+		if (numPages <= 0 || freePages.size() < numPages) {
+			memLock.release();
+			return null;
+		}
+		int[] pages = new int[numPages];
+		for (int i = 0; i < numPages; i++) {
+			pages[i] = freePages.removeFirst();
+		}
+		memLock.release();
+		return pages;
+	}
 
 	public static void freePages(int ppn){
 		if (ppn < 0 || ppn >= Machine.processor().getNumPhysPages()){
@@ -231,4 +244,68 @@ public class UserKernel extends ThreadedKernel {
 			memLock.release();
 		}
 	}
+
+	//helper class
+	private static void freeBatch(int[] frames) {
+		if (frames == null) return;
+		for (int ppn : frames) {
+			freePages(ppn);
+		}
+	}
+
+	public static void testFrameTable(){
+		System.out.println("Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3");
+		int totalFrames = Machine.processor().getNumPhysPages();
+
+		//test 1
+		System.out.println("Starting Test 1: Distinct Allocation");
+
+		int initalFree = freePages.size();
+		int[] listA = allocatePages(8);
+		Lib.assertTrue(listA != null && listA.length == 8 && freePages.size() == initalFree - 8, "Test 1 FAILED First allocation");
+		int[] listB = allocatePages(8);
+		Lib.assertTrue(listB != null && listB.length == 8 && freePages.size() == initalFree - 16, "Test 1 FAILED seconf alloc");
+
+		for(int a : listA) {
+			for(int b: listB){
+				Lib.assertTrue(a != b, "TEST 1 FAILED: duplicate Frame");
+			}
+		}
+		freeBatch(listA);
+		freeBatch(listB);
+		Lib.assertTrue(freePages.size() == initalFree, "FAIL Test 1: frames not returned");
+		System.out.println("TEST 1 Passed");
+
+		//test2
+		System.out.println("Test 2: Non-Contiguous resuse");
+
+		int[] p1 = allocatePages(4);
+		int[] p2 = allocatePages(2);
+		int[] p3 = allocatePages(3);
+		freeBatch(p2);
+		int[] p4 = allocatePages(5);
+
+		Lib.assertTrue(p4 != null && p4.length == 5, "Failed Test 2: p4 allocation failed");
+		int reusedCount = 0;
+		for(int f4 : p4){
+			for(int f2 : p2){
+				if (f4 == f2) reusedCount ++;
+			}
+		}
+		Lib.assertTrue(reusedCount == 2, "Failed Test 2, did not reuse both p2's freed frams");
+		freeBatch(p1);
+		freeBatch(p3);
+		freeBatch(p4);
+		Lib.assertTrue(freePages.size() == initalFree, "FAIL T2: frames not returned");
+		System.out.println("TEST 2 PASSED");
+
+		//part of test3
+		System.out.println("Starting test 3a...");
+		int beforeExhaust = freePages.size();
+		int[] tooMany = allocatePages(totalFrames + 10);
+		Lib.assertTrue(tooMany == null, "failed test 3: over alloc should return null");
+		Lib.assertTrue(freePages.size() == beforeExhaust, "Failt Test 3a: free fram count changed after failed alloc");
+		System.out.println("Passed Test3a: frame Table exhaustion and Rollback");
+	}
+
 }
