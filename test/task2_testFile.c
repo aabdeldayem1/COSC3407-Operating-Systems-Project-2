@@ -115,4 +115,53 @@ int main() {
     printf("PASS Test 5: 100 byte cross page read/write\n");
 
     //test 6
+    printf("---TEST 6: Memory release (50 iterations)---\n");
+    for (int i = 0; i < 50; i++) {
+        pid1 = exec("task2_noop.coff", 0, 0);
+        if (pid1 <= 0) {
+            printf("FAIL Test 6: exec failed at iteration %d\n", i);
+            exit(1);
+        }
+        if (join(pid1, &status1) != 1 || status1 != 0) {
+            printf("FAIL Test 6: join failed at iteration %d)\n",i);
+            exit(1);
+        }
+    }
+    printf("PASS Test 6: all 50 iterations succceeded\n");
+
+    //test 7
+    printf("---TEST 7: Invalid Virtual address & read only---\n");
+    fd = open("task2_boundary.txt");
+    if (fd < 2) {
+        printf("FAIL Test 7: could not open file\n");exit(1);
+    }
+
+    //out of bounds address passed to syscall
+    if (read(fd, (void*)0x7FFFFFF0, 10) != -1) {
+        printf("FAIL Test 7: read bad addr and did not return -1\n");exit(1);
+    }
+    if (write(fd, (void*) 0x7FFFFFF0, 10) != -1) {
+        printf("FAIL Test 7: wrote to bad addr and did not return -1\n");exit(1);
+    }
+
+    //read only destiniations
+    if (read(fd, (void*)main, 4) != -1) {
+        printf("FAIL test 7: read into read only .text successful \n");
+        exit(1);
+    }
+    close(fd);
+    unlink("task2_boundary.txt");
+
+    //direct illegal dereference in child
+    pid1 = exec("task2_crash.coff", 0, 0);
+    if (pid1 <= 0) {printf("FAIL Test 7: exec task2_crash failed \n");exit(1);}
+    res = join(pid1, &status1);
+    if (res != 0) {
+        printf("Fail test 7: expected join = 0 for crased child, got %d\n", res);
+        exit(1);
+    }
+    printf("PASS test 7: invalud address and read only rejcted; crash isolted \n\n");
+
+    printf("ALL TASK 2 TESTS PASSES");
+    exit(0);
 }
