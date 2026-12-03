@@ -1,0 +1,105 @@
+=== TASK 1: File Syscalls ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+
+nachos.machine.AssertionFailureError: Failed Test 2, did not reuse both p2's freed frams
+	at nachos.machine.Lib.assertTrue(Lib.java:89)
+	at nachos.userprog.UserKernel.testFrameTable(UserKernel.java:297)
+	at nachos.userprog.UserKernel.selfTest(UserKernel.java:58)
+	at nachos.ag.AutoGrader.run(AutoGrader.java:152)
+	at nachos.ag.AutoGrader.start(AutoGrader.java:50)
+	at nachos.machine.Machine$1.run(Machine.java:62)
+	at nachos.machine.TCB.threadroot(TCB.java:235)
+	at nachos.machine.TCB.start(TCB.java:118)
+	at nachos.machine.Machine.main(Machine.java:61)
+stty: stdin isn't a terminal
+=== TASK 1: Console I/O ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+
+nachos.machine.AssertionFailureError: Failed Test 2, did not reuse both p2's freed frams
+	at nachos.machine.Lib.assertTrue(Lib.java:89)
+	at nachos.userprog.UserKernel.testFrameTable(UserKernel.java:297)
+	at nachos.userprog.UserKernel.selfTest(UserKernel.java:58)
+	at nachos.ag.AutoGrader.run(AutoGrader.java:152)
+	at nachos.ag.AutoGrader.start(AutoGrader.java:50)
+	at nachos.machine.Machine$1.run(Machine.java:62)
+	at nachos.machine.TCB.threadroot(TCB.java:235)
+	at nachos.machine.TCB.start(TCB.java:118)
+	at nachos.machine.Machine.main(Machine.java:61)
+stty: stdin isn't a terminal
+=== TASK 1: Root Halt ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+
+nachos.machine.AssertionFailureError: Failed Test 2, did not reuse both p2's freed frams
+	at nachos.machine.Lib.assertTrue(Lib.java:89)
+	at nachos.userprog.UserKernel.testFrameTable(UserKernel.java:297)
+	at nachos.userprog.UserKernel.selfTest(UserKernel.java:58)
+	at nachos.ag.AutoGrader.run(AutoGrader.java:152)
+	at nachos.ag.AutoGrader.start(AutoGrader.java:50)
+	at nachos.machine.Machine$1.run(Machine.java:62)
+	at nachos.machine.TCB.threadroot(TCB.java:235)
+	at nachos.machine.TCB.start(TCB.java:118)
+	at nachos.machine.Machine.main(Machine.java:61)
+stty: stdin isn't a terminal
+=== TASK 1: Child Halt ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+
+nachos.machine.AssertionFailureError: Failed Test 2, did not reuse both p2's freed frams
+	at nachos.machine.Lib.assertTrue(Lib.java:89)
+	at nachos.userprog.UserKernel.testFrameTable(UserKernel.java:297)
+	at nachos.userprog.UserKernel.selfTest(UserKernel.java:58)
+	at nachos.ag.AutoGrader.run(AutoGrader.java:152)
+	at nachos.ag.AutoGrader.start(AutoGrader.java:50)
+	at nachos.machine.Machine$1.run(Machine.java:62)
+	at nachos.machine.TCB.threadroot(TCB.java:235)
+	at nachos.machine.TCB.start(TCB.java:118)
+	at nachos.machine.Machine.main(Machine.java:61)
+stty: stdin isn't a terminal
+=== TASK 2: VM & Multiprogramming ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+
+nachos.machine.AssertionFailureError: Failed Test 2, did not reuse both p2's freed frams
+	at nachos.machine.Lib.assertTrue(Lib.java:89)
+	at nachos.userprog.UserKernel.testFrameTable(UserKernel.java:297)
+	at nachos.userprog.UserKernel.selfTest(UserKernel.java:58)
+	at nachos.ag.AutoGrader.run(AutoGrader.java:152)
+	at nachos.ag.AutoGrader.start(AutoGrader.java:50)
+	at nachos.machine.Machine$1.run(Machine.java:62)
+	at nachos.machine.TCB.threadroot(TCB.java:235)
+	at nachos.machine.TCB.start(TCB.java:118)
+	at nachos.machine.Machine.main(Machine.java:61)
+stty: stdin isn't a terminal

@@ -1,0 +1,23 @@
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+Task 2: TESTS PART 2
+---Test 3b: memory exhaustion (exec)---
+PASS Test 3b: Exhausted cleanly after 2 procs and recovered
+---Test 4: memory isolation---PASS Test 4: memory isolated
+
+---Test 5: Page boundry transder (read&write)---
+PASS Test 5: 100 byte cross page read/write
+---TEST 6: Memory release (50 iterations)---
+PASS Test 6: all 50 iterations succceeded
+---TEST 7: Invalid Virtual address & read only---
+PASS test 7: invalud address and read only rejcted; crash isolted 
+
+ALL TASK 2 TESTS PASSESMachine halting!
+
+Ticks: total 794578, kernel 521970, user 272608
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 503
+Paging: page faults 1, TLB misses 0
+Network I/O: received 0, sent 0
