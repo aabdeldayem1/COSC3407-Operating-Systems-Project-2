@@ -116,7 +116,7 @@ int main() {
 
     //test 6
     printf("---TEST 6: Memory release (50 iterations)---\n");
-    for (int i = 0; i < 50; i++) {
+    for (i = 0; i < 50; i++) {
         pid1 = exec("task2_noop.coff", 0, 0);
         if (pid1 <= 0) {
             printf("FAIL Test 6: exec failed at iteration %d\n", i);
