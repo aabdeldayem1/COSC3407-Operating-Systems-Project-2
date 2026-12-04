@@ -241,7 +241,7 @@ public class UserKernel extends ThreadedKernel {
 		}
 		memLock.acquire();
 		try{
-			freePages.add(ppn);
+			freePages.addFirst(ppn);
 		} finally {
 			memLock.release();
 		}
