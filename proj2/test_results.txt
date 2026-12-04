@@ -58,16 +58,15 @@ Passed Test3a: frame Table exhaustion and Rollback
 Testing the console device. Typed characters
 will be echoed until q is typed.
 q
+Test 2: Type 5 characters: 
+Echo: h
+PASS TesMachine halting!
 
-nachos.machine.AssertionFailureError
-	at nachos.machine.Lib.assertTrue(Lib.java:77)
-	at nachos.userprog.UserKernel.run(UserKernel.java:120)
-	at nachos.ag.AutoGrader.run(AutoGrader.java:153)
-	at nachos.ag.AutoGrader.start(AutoGrader.java:50)
-	at nachos.machine.Machine$1.run(Machine.java:62)
-	at nachos.machine.TCB.threadroot(TCB.java:235)
-	at nachos.machine.TCB.start(TCB.java:118)
-	at nachos.machine.Machine.main(Machine.java:61)
+Ticks: total 17284, kernel 17210, user 74
+Disk I/O: reads 0, writes 0
+Console I/O: reads 3, writes 45
+Paging: page faults 0, TLB misses 0
+Network I/O: received 0, sent 0
 stty: stdin isn't a terminal
 === TASK 1: Root Halt ===
 stty: stdin isn't a terminal
@@ -107,16 +106,17 @@ Passed Test3a: frame Table exhaustion and Rollback
 Testing the console device. Typed characters
 will be echoed until q is typed.
 q
+Test 7: Child halt restricted
+Chile calling halt() ... 
+child came out of halt
+PASS Test 7: machined stayed up and child exited with 42
+Machine halting!
 
-nachos.machine.AssertionFailureError
-	at nachos.machine.Lib.assertTrue(Lib.java:77)
-	at nachos.userprog.UserKernel.run(UserKernel.java:120)
-	at nachos.ag.AutoGrader.run(AutoGrader.java:153)
-	at nachos.ag.AutoGrader.start(AutoGrader.java:50)
-	at nachos.machine.Machine$1.run(Machine.java:62)
-	at nachos.machine.TCB.threadroot(TCB.java:235)
-	at nachos.machine.TCB.start(TCB.java:118)
-	at nachos.machine.Machine.main(Machine.java:61)
+Ticks: total 48308, kernel 45260, user 3048
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 137
+Paging: page faults 0, TLB misses 0
+Network I/O: received 0, sent 0
 stty: stdin isn't a terminal
 === TASK 2: VM & Multiprogramming ===
 stty: stdin isn't a terminal
