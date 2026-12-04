@@ -10,7 +10,9 @@ int main() {
 
     printf("Test 7: Child halt restricted\n");
     pid = exec("task1_halt_child.coff", 0, 0);
-    if (pid <= 0) {printf("FAIL Test 7: exec failed\n")};
+    if (pid <= 0) {
+        printf("FAIL Test 7: exec failed\n");
+    }
 
     res = join(pid, &status);
     if (res != 1 || status != 42) {
