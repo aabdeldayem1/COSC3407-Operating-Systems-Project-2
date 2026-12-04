@@ -3,9 +3,8 @@
 //
 
 #include "syscall.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <c++/v1/cstring>
+#include "stdio.h"
+#include "stdlib.h"
 
 int main() {
     char msg[] = "Test 2: Type 5 characters: ";
