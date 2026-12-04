@@ -40,9 +40,9 @@ int main (int argc, char *argv[]) {
     //exit test 1: open files closed
 
     if (argc == 1 && strcmp(argv[0], "files") == 0) {
-        fd1 = open("t3_f1.txt");
-        fd2 = open("t3_f2.txt");
-        fd3 = open("t3_f3.txt");
+        fd1 = creat("t3_f1.txt");
+        fd2 = creat("t3_f2.txt");
+        fd3 = creat("t3_f3.txt");
         if (fd1 < 0 || fd2 < 0 || fd3 < 0) {
             exit(1);
         }
@@ -62,7 +62,7 @@ int main (int argc, char *argv[]) {
         sibPid = atoi(argv[1]);
         r1 = join(sibPid, &st);
         r2 = join(999, &st);
-        if (r1 == -1 || r2 == -1) {
+        if (r1 == -1 && r2 == -1) {
             exit(0);
         }
         exit(1);

@@ -16,13 +16,13 @@ static void intToStr(int n, char *buf) {
         buf[1] = '\0';
         return;
     }
-    while (i > 0) {
+    while (n > 0) {
         tmp[i++] = (char)('0' + (n % 10));
         n = n / 10;
     }
 
     while (i > 0) {
-        buf[j++] = tmp[i--];
+        buf[j++] = tmp[--i];
     }
     buf[j] = '\0';
 }
@@ -59,9 +59,9 @@ int main () {
 
     //test 2
     printf("\tTest 2: Argument passing\n");
-    args3[0] - "ABC";
-    args3[1] - "12";
-    args3[2] - "T";
+    args3[0] = "ABC";
+    args3[1] = "12";
+    args3[2] = "T";
     p1 = exec("task3_child.coff", 3, args3);
     if (p1 < 0 || join(p1, &status) != 1 || status != 0) {
         printf("\t\tFAIL exec test 2\n");
@@ -180,7 +180,7 @@ int main () {
         printf("\t\tFAIL exit test 1: reopen failed\n");
         exit(1);
     }
-    
+
     close(fd1);
     close(fd2);
     close(fd3);
