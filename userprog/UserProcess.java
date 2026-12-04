@@ -618,6 +618,8 @@ public class UserProcess {
 		UserProcess child = UserProcess.newUserProcess();
 		child.parent = this;
 
+		System.out.println("DEBUG handleExec args: " + java.util.Arrays.toString(args));
+
 		if(!child.execute(filename, args)){
 			//close child
 			for(int i = 0; i < child.fileTable.length; i++){

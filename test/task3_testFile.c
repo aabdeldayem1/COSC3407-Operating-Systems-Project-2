@@ -12,11 +12,11 @@ static void intToStr(int n, char *buf) {
     int j = 0;
 
     if (n == 0) {
-        buf[0] = '\0';
+        buf[0] = '0';
         buf[1] = '\0';
         return;
     }
-    while (n > 0) {
+    while (i > 0) {
         tmp[i++] = (char)('0' + (n % 10));
         n = n / 10;
     }
@@ -63,7 +63,7 @@ int main () {
     args3[1] - "12";
     args3[2] - "T";
     p1 = exec("task3_child.coff", 3, args3);
-    if (p1 < 0 || join(p1, &status) != 0 || status != 0) {
+    if (p1 < 0 || join(p1, &status) != 1 || status != 0) {
         printf("\t\tFAIL exec test 2\n");
         exit(1);
     }
@@ -82,7 +82,7 @@ int main () {
     printf("\tPASS exec Test 3\n\n");
 
     //test 4
-    printf("/texec Test 4: Bad Arguments\n");
+    printf("\texec Test 4: Bad Arguments\n");
     p1 = exec("task3_child.coff", -1, args3);
     p2 = exec("task3_child.coff", 1, (char **)0x7FFFFFF0);
     badArgs[0] = "valid";
@@ -121,17 +121,17 @@ int main () {
     printf("\tPASS join test 2");
 
     //test3
-    printf("\JOIN Test 3: non child join\n");
+    printf("\tJOIN Test 3: non child join\n");
     modeArg[0] = "wait";
     p1 = exec("task3_child.coff", 1, modeArg);
     intToStr(p1, pidStr);
     sibArgs[0] = "sibling";
     sibArgs[1] = pidStr;
     p2 = exec("task3_child.coff", 2, sibArgs);
-    ret2 = join(p2, &status);
+    ret = join(p2, &status);
     join(p1, &ret2);
 
-    if (ret2 != 1 || status != 0) {
+    if (ret != 1 || status != 0) {
         printf("\t\tFAIL join test 3\n");
         exit(1);
     }
@@ -151,7 +151,7 @@ int main () {
     ret = join(p1, &status);
     ret2 = join(p1, &status);
 
-    if (ret2 != 1 || status != 77 || ret2 != -1) {
+    if (ret != 1 || status != 77 || ret2 != -1) {
         printf("\t\tFAIL join test 4: first: %d (st = %d), second: %d\n", ret, status, ret2);
         exit(1);
     }
@@ -172,6 +172,15 @@ int main () {
         printf("\t\tFAIL exit test 1: unlink failed\n");
         exit(1);
     }
+
+    fd1 = creat("t3_f1.txt");
+    fd2 = creat("t3_f2.txt");
+    fd3 = creat("t3_f3.txt");
+    if (fd1 < 0 || fd2 < 0 || fd3 < 0) {
+        printf("\t\tFAIL exit test 1: reopen failed\n");
+        exit(1);
+    }
+    
     close(fd1);
     close(fd2);
     close(fd3);
