@@ -7,23 +7,40 @@ Group Members:
 
 
 How to Run the Assignment:
-	Open a terminal and navigate to the proj1 directory.
-	Clean and compile the Java source code by executing: gmake clean ---> gmake
-	Navigate into the execution directory: cd proj1
-	Boot the Nachos kernel directly using the Java Virtual Machine:java nachos.machine.Machine
-	The kernel will initialize, sequentially execute the selfTest() methods for Tasks 1 through 5, print the
-	test outputs to the console, and safely halt.
+	Option 1: Automated Full Test Suite (Recommended)
+    1. Open a terminal and navigate to the repository root (or the `proj2/` directory).
+    2. Make the test runner executable and run it:
+       ```bash
+       chmod +x run_proj2_tests.sh
+       ./run_proj2_tests.sh
 
+    The script automatically configures Java 8 (on macOS---not optimized for windows or Linux), sets the required JVM flag, compiles the Java source code,  runs all 7 verification binaries across Tasks 1–3, displays the output live, and saves a full log to /test_results.txt
+
+
+    Option 2: Manual Execution
+    1. Navigate to the proj2 directory
+        cd proj2
+    2.Ensure Java 8 is active and set the reflection threshold option:
+        export JAVA_TOOL_OPTIONS="-Dsun.reflect.inflationThreshold=1000000"
+    3. Clean and compile the Java source code:
+        gmake clean && gmake
+    4. run any individual test binary (pipe q to pass boottime console echo selt tests)
+        echo q | ../bin/nachos -x testFile.coff                  # Task 1: File syscalls
+        printf "qhello\n" | ../bin/nachos -x task1_console.coff  # Task 1: Console I/O
+        echo q | ../bin/nachos -x halt.coff                      # Task 1: Root halt
+        echo q | ../bin/nachos -x task1_halt_parent.coff         # Task 1: Child halt restriction
+        echo q | ../bin/nachos -x task2_testFile.coff            # Task 2: VM & multiprogramming
+        echo q | ../bin/nachos -x task3_testFile.coff            # Task 3: Exec, Join, Exit (Tests 1-11)
+        echo q | ../bin/nachos -x task3_last_exit.coff           # Task 3: Last process exits cleanly
 Known Quirks & Program Notes:
 
-1. macOS Execution Bypass: On macOS environments, attempting to run the system via the ./nachos or sh nachos wrapper script may trigger "permission denied" or "is a directory" errors. To guarantee execution regardless of system permission structures, the OS must be booted directly via java nachos.machine.Machine from inside the proj1 folder.
-	
-2. Intentional Error Catching in Tests: During the Task 1 selfTest(), the terminal will output successful captures of AssertionFailureError. This is intentional. The test utilises try-catch blocks to capture the kernel panics triggered by illegal joins, allowing the OS to print a success message and continue to the next task without halting the entire test.
+1. JVM Reflection Threshold (JAVA_TOOL_OPTIONS): High-iteration process creation tests (such as the 50-iteration memory-release test in Task 2 and 20-iteration loop in Task 3) can trigger a SecurityException under Nachos's SecurityManager when Java's reflection inflation kicks in. Setting JAVA_TOOL_OPTIONS="-Dsun.reflect.inflationThreshold=1000000" prevents this.
 
-3. Thread Yielding Delays: Thread scheduling can occasionally execute faster than standard queue placement. In the testing blocks for Condition Variables and Communicators, several KThread.yield() calls are stacked intentionally to force the CPU to switch contexts and guarantee threads are properly asleep on empty channels before wake calls are issued.
 
 Extra Credit Features:
 
-1. Join Interception (Task 1): The join tests do not just verify successful joins, they simulate incorrect thread behavior (attempting to join a thread twice, and a thread attempting to join itself). The test proves the kernel correctly identifies the violations and triggers a panic before a deadlock can occur.
+1. Deferred Unlink Tracking (Task 1): UserKernel maintains a synchronized global open-file table (globalFiles) tracking open reference counts and pendingUnlink flags. If a file is unlinked while still open by any process, new opens are blocked and physical deletion is cleanly deferred until the last open descriptor is closed.
 
-2. Race Validation (Task 4): The Communicator test includes an multi-threaded race condition test (Test 5). It simultaneously spawns 10 speakers and 10 listeners on a single communicator. A secondary locking mechanism tracks the exact sum of all integers sent and received to prove zero message loss, duplication, or overwriting under heavy concurrency.
+2. Boot-Time FrameTable Unit Tests (Task 2): UserKernel.testFrameTable() runs during kernel initialization to verify  physical frame allocation, non-contiguous gap reuse, and atomic rollback on memory exhaustion before user programs execute.
+
+3. End to end bullet proofing & Isolation Suite (Tasks 2 & 3): Dedicated C test programs verify read-only COFF page protection, invalid virtual address rejection, abnormal child termination (join returning 0 while keeping the parent and kernel alive), automatic file/memory cleanup on exit, and clean machine shutdown via Kernel.kernel.terminate() when the last process exits without calling halt().

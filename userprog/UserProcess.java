@@ -2,7 +2,6 @@ package nachos.userprog;
 
 import nachos.machine.*;
 import nachos.threads.*;
-import nachos.userprog.*;
 
 import java.io.EOFException;
 import java.util.HashMap;
@@ -549,9 +548,6 @@ public class UserProcess {
 
 		return totalTransferred;
 	}
-	/*
-	COMPLETE THIS
-	 */
 
 	private int handleWrite(int fd, int bufferVaddr, int couny){
 		if(!isValidDescriptor(fd) || bufferVaddr < 0 || couny < 0) return -1;
@@ -617,8 +613,6 @@ public class UserProcess {
 
 		UserProcess child = UserProcess.newUserProcess();
 		child.parent = this;
-
-		//System.out.println("DEBUG handleExec args: " + java.util.Arrays.toString(args));
 
 		if(!child.execute(filename, args)){
 			//close child

@@ -1,0 +1,242 @@
+=== TASK 1: File Syscalls ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+TEST 2 PASSED
+Starting test 3a...
+Passed Test3a: frame Table exhaustion and Rollback
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+--------Task 1: File Syscall and Global File Table Tests -------- 
+
+	 Test 1: Basic Round Triphello
+	Test 1: PASSES
+
+	Test 2: DONE IN ANOTHER C PROGRAM 
+
+	Test 3: Invalid Descriptor
+	Test 3: PASSED 
+
+	Test 4: Bad Arguments
+	Test 4: PASSED 
+
+	Test 5: Descriptor Reuse and Limit)
+	Test 5: PASSED 
+
+	Test 6: Unlink
+	Test 6: PASSED 
+
+	Test 7: DONE IN ANOTHER C PROGRAM 
+
+------Tests 1, 3, 4, 5, 6 PASSES! ------
+Machine halting!
+
+Ticks: total 130150, kernel 120980, user 9170
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 409
+Paging: page faults 0, TLB misses 0
+Network I/O: received 0, sent 0
+stty: stdin isn't a terminal
+=== TASK 1: Console I/O ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+TEST 2 PASSED
+Starting test 3a...
+Passed Test3a: frame Table exhaustion and Rollback
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+Test 2: Type 5 characters: 
+Echo: h
+PASS TesMachine halting!
+
+Ticks: total 17284, kernel 17210, user 74
+Disk I/O: reads 0, writes 0
+Console I/O: reads 3, writes 45
+Paging: page faults 0, TLB misses 0
+Network I/O: received 0, sent 0
+stty: stdin isn't a terminal
+=== TASK 1: Root Halt ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+TEST 2 PASSED
+Starting test 3a...
+Passed Test3a: frame Table exhaustion and Rollback
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+Machine halting!
+
+Ticks: total 9141, kernel 9130, user 11
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 1
+Paging: page faults 0, TLB misses 0
+Network I/O: received 0, sent 0
+stty: stdin isn't a terminal
+=== TASK 1: Child Halt ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+TEST 2 PASSED
+Starting test 3a...
+Passed Test3a: frame Table exhaustion and Rollback
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+Test 7: Child halt restricted
+Chile calling halt() ... 
+child came out of halt
+PASS Test 7: machined stayed up and child exited with 42
+Machine halting!
+
+Ticks: total 48308, kernel 45260, user 3048
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 137
+Paging: page faults 0, TLB misses 0
+Network I/O: received 0, sent 0
+stty: stdin isn't a terminal
+=== TASK 2: VM & Multiprogramming ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+TEST 2 PASSED
+Starting test 3a...
+Passed Test3a: frame Table exhaustion and Rollback
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+Task 2: TESTS PART 2
+---Test 3b: memory exhaustion (exec)---
+PASS Test 3b: Exhausted cleanly after 2 procs and recovered
+---Test 4: memory isolation---PASS Test 4: memory isolated
+
+---Test 5: Page boundry transder (read&write)---
+PASS Test 5: 100 byte cross page read/write
+---TEST 6: Memory release (50 iterations)---
+PASS Test 6: all 50 iterations succceeded
+---TEST 7: Invalid Virtual address & read only---
+PASS test 7: invalud address and read only rejcted; crash isolted 
+
+ALL TASK 2 TESTS PASSESMachine halting!
+
+Ticks: total 794558, kernel 521950, user 272608
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 503
+Paging: page faults 1, TLB misses 0
+Network I/O: received 0, sent 0
+stty: stdin isn't a terminal
+=== TASK 3: Exec, Join, Exit (1-11) ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+TEST 2 PASSED
+Starting test 3a...
+Passed Test3a: frame Table exhaustion and Rollback
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+-----Task 3: Exec, Join, Exit test -------
+
+	Test 1: Unique process IDs
+ PIDs: 2, 3, 4
+		PASS ecev Test 1 
+
+	Test 2: Argument passing
+[child] argc = 3
+[child] argv[0] = "ABC"
+[child] argv[1] = "12"
+[child] argv[2] = "T"
+	Test 2: PASS
+	exec Test 3: Bad File
+	PASS exec Test 3
+
+	exec Test 4: Bad Arguments
+	PASS exec Test 4
+
+	join test 1: basic wait
+[child] line 1
+[child] line 2
+[child] line 3
+[child] done
+    parent done 
+	PASS join test 1	join returned 1, status = 42
+	PASS join test 2	JOIN Test 3: non child join
+[child] line 1
+[child] line 2
+[child] line 3
+[child] done
+	PASS join test 3
+Join test 4: Finish before join & double join
+	PASS join test 4
+exit Test 1: Open files closed files
+	PASS Exit test 1
+exit Test 2: memory released (20 iterations)
+	PASS Exit test 2
+exit Test 3: abnormal termination
+	PASS Exit test 3
+PASSED ALL TASK 3 TESTSMachine halting!
+
+Ticks: total 865471, kernel 541990, user 323481
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 850
+Paging: page faults 1, TLB misses 0
+Network I/O: received 0, sent 0
+stty: stdin isn't a terminal
+=== TASK 3: Last Process Exits (12) ===
+stty: stdin isn't a terminal
+stty: stdin isn't a terminal
+Picked up JAVA_TOOL_OPTIONS: -Dsun.reflect.inflationThreshold=1000000
+nachos 5.0j initializing... config interrupt timer processor console user-check grader
+Task 2: FrameTable Unit Tests (test 1, 2, and a bit of 3
+Starting Test 1: Distinct Allocation
+TEST 1 Passed
+Test 2: Non-Contiguous resuse
+TEST 2 PASSED
+Starting test 3a...
+Passed Test3a: frame Table exhaustion and Rollback
+Testing the console device. Typed characters
+will be echoed until q is typed.
+q
+	Exit test 4: Last process exits
+	returning from main without calling halt
+Machine halting!
+
+Ticks: total 25274, kernel 23760, user 1514
+Disk I/O: reads 0, writes 0
+Console I/O: reads 2, writes 76
+Paging: page faults 0, TLB misses 0
+Network I/O: received 0, sent 0
+stty: stdin isn't a terminal
